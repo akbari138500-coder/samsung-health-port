@@ -65,7 +65,8 @@ for u in ['https://apkcombo.com/s-health/com.sec.android.app.shealth/download/ap
     try:
         r = get(u); data = r.read()
         print(u, r.status, len(data), r.headers.get_content_type())
-        if data[:2] == b'PK' and try_data(data, u): sys.exit(0)
+        if data[:2]==b'PK' and len(data)>300_000_000:
+            open('health.apk','wb').write(data); print('OK apkpure',len(data)); sys.exit(0)
     except Exception as e:
         print(u, 'ERR', e)
 
