@@ -24,7 +24,7 @@ jobs:
         run: curl -sL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
       - name: Decode, audit, stub, patch, rebuild
         run: |
-          java -jar apktool.jar d -f -o decoded health.apk
+          java -jar apktool.jar d -r -f -o decoded health.apk
           grep -E 'uses-library|uses-feature|AppLauncher|extractNativeLibs' decoded/AndroidManifest.xml | head -30 || true
           python3 tools/gen_stubs.py decoded stubs AUDIT.md
           tail -40 AUDIT.md

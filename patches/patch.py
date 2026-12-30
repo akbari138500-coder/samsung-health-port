@@ -14,7 +14,7 @@ content://secmedia references in dex).
 import os, re, shutil, sys
 root = sys.argv[1]
 manifest = os.path.join(root, 'AndroidManifest.xml')
-s = open(manifest).read()
+s = open(manifest,errors='ignore').read() if os.path.exists(manifest) else ''
 # all Samsung uses-library optional (required=true blocks install)
 s = re.sub(r'(<uses-library android:name="(?:com\.samsung|com\.sec)[^"]*") android:required="true"/>',
            r'\1 android:required="false"/>', s)
@@ -43,7 +43,7 @@ def _enable_launcher(m):
     return tag
 s = re.sub(r'<activity(?:-alias)?\b[^>]*>', _enable_launcher, s)
 print('manifest patched; launcher present:', 'AppLauncherActivity' in s)
-open(manifest, 'w').write(s)
+open(manifest,'w').write(s) if s else None
 
 # --- Locale shrink: keep fa + en (+ default + non-locale qualifiers) ---
 # resources.arsc was 8.84 MiB with 318 values-* dirs. Drop values-<lang>
