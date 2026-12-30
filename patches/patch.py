@@ -82,7 +82,7 @@ if os.path.exists(yml):
     y = open(yml).read()
     y = re.sub(r'targetSdkVersion:.*', 'targetSdkVersion: 34', y)
     y = re.sub(r'minSdkVersion:.*', 'minSdkVersion: 28', y)
-    y=re.sub(r'^- (?:arsc|dex)\n','',y,flags=re.M)
+    y=re.sub(r'^- (?:dex)\n','',y,flags=re.M)
     open(yml, 'w').write(y)
 smali_dirs = sorted(d for d in os.listdir(root) if d.startswith('smali'))
 dest = os.path.join(root, smali_dirs[-1])
