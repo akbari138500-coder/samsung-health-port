@@ -82,7 +82,7 @@ jobs:
           script: |
             ls -l SamsungHealth-7.2.9.001-port.apk
             adb install -r -g SamsungHealth-7.2.9.001-port.apk
-            adb shell pm list packages | grep daemonapp
+            adb shell pm list packages | grep shealth
             echo "=== STARTUP cold-as-installed (am start -W TotalTime ms) ==="
             for i in 1 2 3 4 5; do adb shell am force-stop com.sec.android.app.shealth; sleep 2; adb shell monkey -p com.sec.android.app.shealth -c android.intent.category.LAUNCHER 1 | grep -E 'TotalTime|WaitTime'; sleep 3; done
             adb shell cmd package compile -f -m speed-profile com.sec.android.app.shealth || true
