@@ -14,7 +14,8 @@ content://secmedia references in dex).
 import os, re, shutil, sys
 root = sys.argv[1]
 manifest = os.path.join(root, 'AndroidManifest.xml')
-s = open(manifest,errors='ignore').read() if os.path.exists(manifest) else ''
+raw=open(manifest,'rb').read() if os.path.exists(manifest) else b''
+s=raw.decode() if raw[:1]==b'<' else ''
 # all Samsung uses-library optional (required=true blocks install)
 s = re.sub(r'(<uses-library android:name="(?:com\.samsung|com\.sec)[^"]*") android:required="true"/>',
            r'\1 android:required="false"/>', s)
