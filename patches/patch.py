@@ -161,3 +161,12 @@ for d in smali_dirs:
                 open(p, 'w').write(t)
                 changed += 1
 print(f'patched manifest + stubs into {dest}; sem-neutralised {changed} files')
+# fix non-PNG drawable that breaks aapt2
+import base64
+png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=')
+for dp,_,fs in os.walk(os.path.join(root,'res')):
+    for f in fs:
+        if f.endswith('.png'):
+            p=os.path.join(dp,f)
+            if open(p,'rb').read(8)!=b'\x89PNG\r\n\x1a\n':
+                open(p,'wb').write(png); print('fixed bad png',p)
